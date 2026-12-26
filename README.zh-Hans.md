@@ -6,7 +6,7 @@
 
 浏览选定的 Airtable 网格，将库存与补货下限对比，逐项核对并确认更改。
 
-**当前为本地构建。** 在线连接需公开 OAuth 客户端注册、Aides 签名配置及组织许可。独立 MCP 还需完成动态注册元数据与工具描述审核。未获准时连接保持关闭。
+在线连接需公开 OAuth 客户端注册、Aides 签名配置及组织许可。独立 MCP 还需完成动态注册元数据与工具描述审核。未获准时连接保持关闭。
 
 ## 功能 {#features}
 
@@ -45,7 +45,7 @@
 
 ## 开发 {#development}
 
-采用 Node.js 24.12 或更高版本及配套生态工具，按[英文说明](README.md#development)检查契约、语言、版本、打包与摘要。用合成夹具预览两种语言的正常、空白、失败和拒绝状态。分发前在授权沙箱验证撤权、隐藏、权限变动及回执丢失。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)检查契约、语言、版本、打包与摘要。用合成夹具预览两种语言的正常、空白、失败和拒绝状态。分发前在授权沙箱验证撤权、隐藏、权限变动及回执丢失。
 
 ## 贡献 {#contributing}
 
