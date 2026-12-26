@@ -1,0 +1,84 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:widget.snapshot.name",
+  "accessibility": "@l10n:widget.snapshot.name",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "summary",
+      "operation": "summary",
+      "name": "@l10n:widget.snapshot.name",
+      "input": {}
+    }
+  ],
+  "actions": [],
+  "target": "grid",
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "source": "summary",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:f.source"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "summary",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:f.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "summary",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:f.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "source": "summary",
+      "fields": [
+        "title",
+        "cells"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:f.title"
+        },
+        "cells": {
+          "label": "@l10n:f.cells",
+          "format": "lines"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:fresh"
+    }
+  ]
+}

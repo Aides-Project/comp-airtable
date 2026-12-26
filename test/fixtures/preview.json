@@ -1,0 +1,119 @@
+{
+  "catalog": {
+    "resource": "app12345678901234/tbl12345678901234/viw12345678901234/fld12345678901230/fld12345678901231/fld12345678901232/fld12345678901233",
+    "source": "app12345678901234 / Supplies / Warehouse",
+    "asOf": "2026-12-22T15:00:00Z",
+    "schema": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": "",
+    "status": "ok",
+    "next": "",
+    "items": [
+      {
+        "id": "fld12345678901230",
+        "choice": "Item · fld12345678901230",
+        "kind": "singleLineText",
+        "editable": true,
+        "values": ""
+      },
+      {
+        "id": "fld12345678901231",
+        "choice": "Available · fld12345678901231",
+        "kind": "number",
+        "editable": true,
+        "values": ""
+      },
+      {
+        "id": "fld12345678901232",
+        "choice": "Minimum · fld12345678901232",
+        "kind": "number",
+        "editable": true,
+        "values": ""
+      },
+      {
+        "id": "fld12345678901233",
+        "choice": "Status · fld12345678901233",
+        "kind": "singleSelect",
+        "editable": true,
+        "values": "Available\nOrder"
+      }
+    ]
+  },
+  "records": {
+    "resource": "app12345678901234/tbl12345678901234/viw12345678901234/fld12345678901230/fld12345678901231/fld12345678901232/fld12345678901233",
+    "source": "app12345678901234 / Supplies / Warehouse",
+    "asOf": "2026-12-22T15:00:00Z",
+    "schema": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": "",
+    "status": "partial",
+    "next": "itr12345678901234/rec12345678901233",
+    "items": [
+      {
+        "id": "rec12345678901230",
+        "title": "Binder clips",
+        "cells": "Item = Binder clips\nAvailable = 0\nMinimum = 5\nStatus = Available",
+        "version": "0000000000000000000000000000000000000000000000000000000000000000",
+        "link": "https://airtable.com/app12345678901234/tbl12345678901234/viw12345678901234/rec12345678901230"
+      },
+      {
+        "id": "rec12345678901231",
+        "title": "Label rolls",
+        "cells": "Item = Label rolls\nAvailable = 1\nMinimum = 5\nStatus = Available",
+        "version": "1111111111111111111111111111111111111111111111111111111111111111",
+        "link": "https://airtable.com/app12345678901234/tbl12345678901234/viw12345678901234/rec12345678901231"
+      },
+      {
+        "id": "rec12345678901232",
+        "title": "Shipping boxes",
+        "cells": "Item = Shipping boxes\nAvailable = 2\nMinimum = 5\nStatus = Available",
+        "version": "2222222222222222222222222222222222222222222222222222222222222222",
+        "link": "https://airtable.com/app12345678901234/tbl12345678901234/viw12345678901234/rec12345678901232"
+      },
+      {
+        "id": "rec12345678901233",
+        "title": "Recycled paper",
+        "cells": "Item = Recycled paper\nAvailable = 3\nMinimum = 5\nStatus = Available",
+        "version": "3333333333333333333333333333333333333333333333333333333333333333",
+        "link": "https://airtable.com/app12345678901234/tbl12345678901234/viw12345678901234/rec12345678901233"
+      }
+    ]
+  },
+  "summary": {
+    "resource": "app12345678901234/tbl12345678901234/viw12345678901234/fld12345678901230/fld12345678901231/fld12345678901232/fld12345678901233",
+    "source": "app12345678901234 / Supplies / Warehouse",
+    "asOf": "2026-12-22T15:00:00Z",
+    "schema": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "version": "",
+    "status": "partial",
+    "next": "itr12345678901234/rec12345678901233",
+    "items": [
+      {
+        "id": "rec12345678901230",
+        "title": "Binder clips",
+        "cells": "Item = Binder clips\nAvailable = 0\nMinimum = 5\nStatus = Available",
+        "version": "0000000000000000000000000000000000000000000000000000000000000000",
+        "link": "https://airtable.com/app12345678901234/tbl12345678901234/viw12345678901234/rec12345678901230"
+      },
+      {
+        "id": "rec12345678901231",
+        "title": "Label rolls",
+        "cells": "Item = Label rolls\nAvailable = 1\nMinimum = 5\nStatus = Available",
+        "version": "1111111111111111111111111111111111111111111111111111111111111111",
+        "link": "https://airtable.com/app12345678901234/tbl12345678901234/viw12345678901234/rec12345678901231"
+      },
+      {
+        "id": "rec12345678901232",
+        "title": "Shipping boxes",
+        "cells": "Item = Shipping boxes\nAvailable = 2\nMinimum = 5\nStatus = Available",
+        "version": "2222222222222222222222222222222222222222222222222222222222222222",
+        "link": "https://airtable.com/app12345678901234/tbl12345678901234/viw12345678901234/rec12345678901232"
+      },
+      {
+        "id": "rec12345678901233",
+        "title": "Recycled paper",
+        "cells": "Item = Recycled paper\nAvailable = 3\nMinimum = 5\nStatus = Available",
+        "version": "3333333333333333333333333333333333333333333333333333333333333333",
+        "link": "https://airtable.com/app12345678901234/tbl12345678901234/viw12345678901234/rec12345678901233"
+      }
+    ]
+  }
+}

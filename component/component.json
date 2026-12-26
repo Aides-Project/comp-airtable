@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "airtable",
+  "name": "Airtable",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Browse Airtable grid views and review record changes one cell at a time.",
+  "license": "MIT",
+  "keywords": [
+    "Airtable",
+    "inventory",
+    "database",
+    "records",
+    "reorder",
+    "库存",
+    "补货",
+    "记录",
+    "表格",
+    "采购"
+  ],
+  "connectors": [
+    {
+      "id": "airtable",
+      "name": "Airtable records",
+      "entry": "connector/airtable.json"
+    },
+    {
+      "id": "airtableagent",
+      "name": "Airtable MCP excerpt",
+      "entry": "connector/airtableagent.json"
+    }
+  ],
+  "skills": [
+    {
+      "id": "inventory",
+      "name": "Check inventory",
+      "entry": "skills/inventory/SKILL.md",
+      "requires": [
+        "connector:airtable"
+      ],
+      "optionalRequires": [
+        "connector:airtableagent"
+      ],
+      "aliases": [
+        "核对库存",
+        "检查补货下限"
+      ],
+      "examples": [
+        "List items below their reorder point and mark the five I select for purchase.",
+        "列出库存低于下限的物品，将我选中的五项标为待采购。"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "grid",
+      "name": "Grid records",
+      "entry": "views/grid.json",
+      "requires": [
+        "connector:airtable"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "snapshot",
+      "name": "View snapshot",
+      "entry": "widgets/snapshot.json",
+      "requires": [
+        "connector:airtable"
+      ]
+    }
+  ]
+}
