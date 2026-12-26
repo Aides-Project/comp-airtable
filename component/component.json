@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "airtable",
+  "name": "airtable",
+  "version": "1.0.0",
+  "minAidesVersion": "0.5.0",
+  "description": "Browse Airtable views and edit selected records.",
+  "license": "MIT",
+  "skills": [
+    {
+      "id": "example",
+      "name": "Edit prose",
+      "entry": "skills/example/SKILL.md"
+    }
+  ]
+}
