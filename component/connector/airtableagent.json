@@ -1,0 +1,105 @@
+{
+  "connections": [
+    {
+      "id": "airtableagent",
+      "origin": "https://mcp.airtable.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "grid",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Read an Airtable MCP excerpt",
+      "aliases": [
+        "读取 Airtable MCP 节选"
+      ],
+      "description": "Use only the separately selected read-only MCP grant. A reviewed tool is required. Results are always partial.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 71,
+            "maxLength": 197,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "verified",
+              "acknowledgedOutsideView"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "cells": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "cells"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 10
+          }
+        },
+        "required": [
+          "resource",
+          "asOf",
+          "status",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "airtableagent",
+      "resources": [
+        "grid"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "airtableagent"
+        }
+      }
+    }
+  ]
+}
