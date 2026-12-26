@@ -1,82 +1,70 @@
-# Writing
+# Airtable
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Writing is a sample Aides component for people who want clearer prose.
-Its **Edit prose** Skill works on a paragraph you supply in Chat. Review the
-result before using it. The Skill cannot edit a file in place.
+Browse a selected Airtable grid, compare stock with reorder points and approve changes one cell at a time.
+
+Online access needs a registered public OAuth client, the signed Aides profile and any organization approval. Separate MCP access also needs reviewed dynamic registration metadata and a pinned tool descriptor. Until then the connections are unavailable.
 
 ## Features
 
-- Rephrase a paragraph while preserving the language, meaning and tone.
-- Keep quotes, names and numbers intact.
-- Describe the main edits, or follow your requested output format.
-- Ask for the paragraph if you left it out.
+- Inspect the selected fields, types and choices. Sort or filter a grid, page through rows and check a record's current cells. Resolve links only to visible records in the same grid.
+- Add a record with one initial value. Edit or clear a single supported field on an existing record. Check the returned value and whether the row remains visible.
+- Use the inventory Skill in English or Simplified Chinese. The read-only snapshot Widget shows up to four rows with a check time and links back to the grid.
 
 ## Getting started
 
-1. Use a disposable Aides debug workspace with the Writing example installed.
-2. Add Writing to an Area and enable **Edit prose**.
-3. Select the Skill in a Chat in that Area, paste a paragraph and ask for an edit.
+1. Install the component, enable it in an Area and choose **Airtable records** in Accounts. After access opens, sign in with OAuth. Select only the needed Base and grant read access first. If an administrator restricts integrations, request approval.
+2. Open a grid in Airtable. Copy the Base, table and view IDs from its URL. In each column menu choose **Copy field ID**. Follow the [ID guide](https://support.airtable.com/articles/4688931572-finding-airtable-ids).
+3. Bind one grid in the form `app…/tbl…/viw…/fld…/fld…`. Use the complete case-sensitive IDs and one to eight different visible fields. Put a label field first. Switching accounts or grids requires the appropriate binding.
+4. Open **Grid records**. Inspect the field guide. Choose a sort field and condition, then refresh. For **Below another field**, select a numeric field and a threshold field of the same type. Clear the cursor after changing filters. To continue a partial page, paste the next cursor without changing filters and refresh.
+5. Select a row and read its cells before editing. Choose one field, enter the new value or leave it blank and enable **Clear cell**. Review the proposed change. For a new record, select one initial field and value. Check the receipt and refresh.
+6. To use the optional read-only MCP excerpt, explicitly connect **Airtable MCP excerpt** and bind its own grid. It never replaces a denied connection.
 
 ## Examples
 
-Try “Tighten this sentence. In the month of May we sent 23 surveys.”
-
-One possible result is “In May we sent 23 surveys.” Check that the edit keeps
-the month and count. Ask for just the revised sentence to omit the explanation.
+- “List items below their reorder point and mark the five I select for purchase.” Confirm the quantity and minimum fields. Select the rows and check each previous value and existing purchase status before approving.
+- “Add a record called Label rolls.” Choose the name column first, then update other cells after checking the new record.
+- 「列出库存低于下限的物品，将我选中的五项标为待采购。」
 
 ## Requirements
 
-Use Aides 0.5.0 or later with a configured Chat model. This template is a
-development example. It has no official catalog listing or separate account.
+Use Aides 0.8.3 or later with host service v1, ecosystem services v2, temporary Chat summaries and an approved online account with Base access. Interface-only accounts cannot use this grid workflow. The component has no separate fee. [Airtable plans and limits](https://support.airtable.com/articles/6292134965-getting-started-with-airtables-web-api) apply to Web API and MCP. Wait after throttling. A quota may require the next billing period. No offline copy is kept.
+
+A page has up to 12 rows. A preview ending in … is clipped. Open the row to check exact values. An omitted field may be blank or unchecked. It is distinct from an explicit empty value or an inaccessible field. Hidden, formula and unsupported fields are read-only. Filters need simple column names. Use decimal numbers, dates in YYYY-MM-DD, UTC times in YYYY-MM-DDThh:mm:ssZ, true or false for checkboxes, and one existing choice or record ID per line for lists. Cross-table links and out-of-view link changes are blocked. Large rows can exceed the response limit. Select fewer fields.
 
 ## Permissions
 
-The Skill needs no file, script or network grants. The selected Chat model
-receives the text you send. Use synthetic text when testing.
+[Builder Hub](https://support.airtable.com/articles/9362950318-using-builder-hub-in-airtable) OAuth with PKCE uses `schema.bases:read` for metadata and `data.records:read` for rows. Add `data.records:write` only when editing. Aides exposes no delete action. Base, table and field permissions still apply. [MCP](https://support.airtable.com/articles/9897799762-using-the-airtable-mcp-server) has separate read-only authorization. Only display and explicitly approved local model use are supported, without cloud model access, persistence, indexing, vectors or automation in Aides.
+
+Changes can trigger Airtable automations. Verification and submission are separate, so simultaneous edits remain possible. Refresh on conflict. A verified receipt indicates readback. For acknowledgedOutsideView, Airtable acknowledged the change but the row was no longer visible. Do not infer deletion. If uncertain, check the original and activity before taking further action. Never repeat successful or unresolved changes.
+
+Keep bindings and disabled operations on upgrade. Review new permissions separately. Disconnect in Accounts, then [revoke access](https://support.airtable.com/articles/6811769763-third-party-integrations-via-oauth-overview) under Airtable → Integrations → Third-party integrations for each connection. Uninstalling leaves Airtable records intact.
 
 ## Development
 
-Create a repository with **Use this template**. Clone it and follow the
-[creator checklist](CONTRIBUTING.md#creator-checklist) before submitting it
-for review. Choose one stable ID. An official project with ID
-`minute-notes` uses `comp-minute-notes` as the repository name. Set
-**About → Description** to one English sentence describing the action and its
-object. Read it back from GitHub and keep any accurate human-written description.
-
-Use Node.js 24.12 or later. Check out the exact revision shared by Checks, Release and
-Component release showcase. Run these commands from the repository root.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 node "$AIDES_COMPONENT_CLI" inspect
-node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" validate
-node "$AIDES_COMPONENT_CLI" test
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-The starter produces `dist/writing-1.0.0.zip`. Verify the
-[synthetic example](test/fixtures/edit.json) and test installation in an
-isolated workspace. Only files under `component/` enter the ZIP.
-See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
-and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
-operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
-uses a separate package to demonstrate a read-only count and a change that
-requires review. It needs chat-aware tools and a compatible debug host.
+Preview both pages with test/fixtures/preview.json in English and Simplified Chinese. Check empty, denied and error states separately. Run EcoN08AirtableTests against the paired host. Test revocation, hidden cells, changed roles and missing receipts in an authorized sandbox before distribution.
 
 ## Contributing
 
-Follow the [contribution and release guide](CONTRIBUTING.md) and
-[development checklist](AGENTS.md). Keep this README and the
-[changelog](CHANGELOG.md) in the repository root. New copies start with
-an empty Unreleased section. Never publish the Writing example.
+Follow the [contribution guide](CONTRIBUTING.md) and [changelog](CHANGELOG.md). Keep synthetic examples outside the package.
 
 ## License
 
-[MIT](LICENSE). Retain the copyright and permission notice in copies.
+[MIT](LICENSE)

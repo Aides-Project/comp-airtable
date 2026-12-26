@@ -1,0 +1,507 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:view.grid.name",
+  "accessibility": "@l10n:view.grid.name",
+  "state": {
+    "advanced": false,
+    "columns": false,
+    "sort": "",
+    "direction": "asc",
+    "predicate": "all",
+    "filter": "",
+    "term": "",
+    "compare": "",
+    "cursor": "",
+    "edit": "",
+    "draft": "",
+    "clear": false,
+    "initial": "",
+    "newValue": ""
+  },
+  "dataSources": [
+    {
+      "id": "catalog",
+      "operation": "catalog",
+      "name": "@l10n:catalog",
+      "input": {}
+    },
+    {
+      "id": "records",
+      "operation": "records",
+      "name": "@l10n:view.grid.name",
+      "input": {
+        "sort": "$state.sort",
+        "direction": "$state.direction",
+        "predicate": "$state.predicate",
+        "filter": "$state.filter",
+        "term": "$state.term",
+        "compare": "$state.compare",
+        "cursor": "$state.cursor"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:action.detail",
+      "input": {
+        "resource": "$data.records.resource",
+        "id": "$row.id"
+      }
+    },
+    {
+      "id": "update",
+      "operation": "update",
+      "name": "@l10n:action.update",
+      "input": {
+        "resource": "$data.records.resource",
+        "schema": "$data.records.schema",
+        "id": "$row.id",
+        "version": "$row.version",
+        "before": "$row.cells",
+        "field": "$state.edit",
+        "value": "$state.draft",
+        "clear": "$state.clear"
+      }
+    },
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:action.create",
+      "input": {
+        "resource": "$data.catalog.resource",
+        "schema": "$data.catalog.schema",
+        "field": "$state.initial",
+        "value": "$state.newValue"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "source": "records",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:f.source"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "records",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:f.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "records",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:f.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "toggle",
+          "id": "advanced",
+          "title": "@l10n:control.advanced"
+        },
+        {
+          "type": "toggle",
+          "id": "columns",
+          "title": "@l10n:control.columns"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "visibleWhen": "columns",
+      "children": [
+        {
+          "type": "table",
+          "source": "catalog",
+          "fields": [
+            "choice",
+            "kind",
+            "editable",
+            "values"
+          ],
+          "columns": {
+            "choice": {
+              "label": "@l10n:f.choice"
+            },
+            "kind": {
+              "label": "@l10n:f.kind"
+            },
+            "editable": {
+              "label": "@l10n:f.editable"
+            },
+            "values": {
+              "label": "@l10n:f.values",
+              "format": "lines"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:roles"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "visibleWhen": "advanced",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "picker",
+              "id": "sort",
+              "title": "@l10n:control.sort",
+              "source": "catalog",
+              "fields": [
+                "id",
+                "choice"
+              ],
+              "required": false
+            },
+            {
+              "type": "picker",
+              "id": "direction",
+              "title": "@l10n:control.direction",
+              "options": [
+                "asc",
+                "desc"
+              ],
+              "optionLabels": [
+                "@l10n:asc",
+                "@l10n:desc"
+              ],
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "picker",
+              "id": "filter",
+              "title": "@l10n:control.filter",
+              "source": "catalog",
+              "fields": [
+                "id",
+                "choice"
+              ],
+              "required": false
+            },
+            {
+              "type": "picker",
+              "id": "predicate",
+              "title": "@l10n:control.predicate",
+              "options": [
+                "all",
+                "contains",
+                "below",
+                "belowField"
+              ],
+              "optionLabels": [
+                "@l10n:all",
+                "@l10n:contains",
+                "@l10n:below",
+                "@l10n:belowField"
+              ],
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "input",
+              "id": "term",
+              "title": "@l10n:control.term"
+            },
+            {
+              "type": "picker",
+              "id": "compare",
+              "title": "@l10n:control.compare",
+              "source": "catalog",
+              "fields": [
+                "id",
+                "choice"
+              ],
+              "required": false
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:apply"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:states"
+    },
+    {
+      "type": "table",
+      "source": "records",
+      "fields": [
+        "title",
+        "cells",
+        "link",
+        "id"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:f.title"
+        },
+        "cells": {
+          "label": "@l10n:f.cells",
+          "format": "lines"
+        },
+        "link": {
+          "label": "@l10n:f.link",
+          "detail": true
+        },
+        "id": {
+          "label": "@l10n:f.id",
+          "detail": true
+        }
+      },
+      "title": "@l10n:view.grid.name",
+      "children": [
+        {
+          "type": "button",
+          "action": "detail",
+          "title": "@l10n:action.detail"
+        },
+        {
+          "type": "result",
+          "fields": [
+            "label",
+            "state",
+            "value",
+            "id"
+          ],
+          "columns": {
+            "label": {
+              "label": "@l10n:f.label"
+            },
+            "state": {
+              "label": "@l10n:f.state"
+            },
+            "value": {
+              "label": "@l10n:f.value",
+              "format": "lines"
+            },
+            "id": {
+              "label": "@l10n:f.id"
+            }
+          },
+          "action": "detail",
+          "itemsKey": "items"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:group.change",
+          "children": [
+            {
+              "type": "picker",
+              "id": "edit",
+              "title": "@l10n:control.edit",
+              "source": "catalog",
+              "fields": [
+                "id",
+                "choice"
+              ],
+              "required": true
+            },
+            {
+              "type": "multiline",
+              "id": "draft",
+              "title": "@l10n:control.draft"
+            },
+            {
+              "type": "toggle",
+              "id": "clear",
+              "title": "@l10n:control.clear"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:caution"
+            },
+            {
+              "type": "button",
+              "action": "update",
+              "title": "@l10n:action.update"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "fields": [
+        "status",
+        "id",
+        "field",
+        "before",
+        "after"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:f.status"
+        },
+        "id": {
+          "label": "@l10n:f.id"
+        },
+        "field": {
+          "label": "@l10n:f.field"
+        },
+        "before": {
+          "label": "@l10n:f.before",
+          "format": "lines"
+        },
+        "after": {
+          "label": "@l10n:f.after"
+        }
+      },
+      "action": "update",
+      "itemsKey": "items"
+    },
+    {
+      "type": "group",
+      "title": "@l10n:group.page",
+      "children": [
+        {
+          "type": "text",
+          "source": "records",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:f.next"
+            }
+          }
+        },
+        {
+          "type": "input",
+          "id": "cursor",
+          "title": "@l10n:control.cursor"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:paging"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "@l10n:group.add",
+      "children": [
+        {
+          "type": "picker",
+          "id": "initial",
+          "title": "@l10n:control.initial",
+          "source": "catalog",
+          "fields": [
+            "id",
+            "choice"
+          ],
+          "required": true
+        },
+        {
+          "type": "multiline",
+          "id": "newValue",
+          "title": "@l10n:control.newValue",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "create",
+          "title": "@l10n:action.create"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "fields": [
+        "status",
+        "id",
+        "field",
+        "after"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:f.status"
+        },
+        "id": {
+          "label": "@l10n:f.id"
+        },
+        "field": {
+          "label": "@l10n:f.field"
+        },
+        "after": {
+          "label": "@l10n:f.after"
+        }
+      },
+      "action": "create",
+      "itemsKey": "items"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:types"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:ack"
+    }
+  ],
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "airtable",
+      "operation": "records",
+      "layout": "table",
+      "fields": [
+        "items.title",
+        "items.cells"
+      ]
+    }
+  ]
+}
