@@ -6,7 +6,7 @@
 
 Browse a selected Airtable grid, compare stock with reorder points and approve changes one cell at a time.
 
-**Local build.** Online access needs a registered public OAuth client, the signed Aides profile and any organization approval. Separate MCP access also needs reviewed dynamic registration metadata and a pinned tool descriptor. Until then the connections are unavailable.
+Online access needs a registered public OAuth client, the signed Aides profile and any organization approval. Separate MCP access also needs reviewed dynamic registration metadata and a pinned tool descriptor. Until then the connections are unavailable.
 
 ## Features
 
@@ -45,7 +45,7 @@ Keep bindings and disabled operations on upgrade. Review new permissions separat
 
 ## Development
 
-Use Node.js 24.12 or later. Keep [workflow tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) pinned until the ecosystem updates are publicly reviewed. For local checks, point AIDES_COMPONENT_CLI at cli/index.mts in the paired components checkout with ecosystem support.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -53,6 +53,7 @@ node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
 node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
