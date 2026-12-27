@@ -13,6 +13,7 @@ Online access needs a registered public OAuth client, the signed Aides profile a
 - Inspect the selected fields, types and choices. Sort or filter a grid, page through rows and check a record's current cells. Resolve links only to visible records in the same grid.
 - Add a record with one initial value. Edit or clear a single supported field on an existing record. Check the returned value and whether the row remains visible.
 - Use the inventory Skill in English or Simplified Chinese. The read-only snapshot Widget shows up to four rows with a check time and links back to the grid.
+- In **Edit widgets**, preview **View snapshot** at small (1×1), medium (2×1, default) or large (2×2). The preview compares sample stock counts with reorder points without reading Airtable. Live rows use the grid you authorize in the destination Area.
 
 ## Getting started
 
@@ -45,7 +46,7 @@ Keep bindings and disabled operations on upgrade. Review new permissions separat
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). The release pin predates this unreleased source. To check this branch, use a matching CLI and SDK checkout that supports `connectors/` and `widgetPresentation` v1.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

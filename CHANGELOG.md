@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Preview the snapshot Widget in three sizes using sample inventory. The preview needs no Airtable access. Existing grid bindings and permissions stay unchanged.
+
 ## 1.0.0
 
 ### Added

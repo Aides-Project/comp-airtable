@@ -13,6 +13,7 @@
 - 查看所选字段的类型与选项，排序、筛选、翻页并查看单元格详情。只解析同一网格内可见的关联记录。
 - 用一个初始字段新建记录，逐个修改或清空支持的字段。回读结果时检查记录是否仍在当前视图中。
 - 通过中英文技能核对库存。只读小组件显示最多四条记录与查询时间，可返回网格。
+- 在「编辑小组件」中预览「视图概览」的小号（1×1）、中号（2×1，默认）和大号（2×2）布局。预览用虚构库存与补货下限作对比，不读取 Airtable。添加后，实时记录来自目标领域已授权的网格。
 
 ## 开始使用 {#getting-started}
 
@@ -45,7 +46,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)检查契约、语言、版本、打包与摘要。用合成夹具预览两种语言的正常、空白、失败和拒绝状态。分发前在授权沙箱验证撤权、隐藏、权限变动及回执丢失。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，该发布工具早于本次未发布的改动。检查当前开发源码时，请使用同时支持 `connectors/` 和 `widgetPresentation` v1 的同一版 CLI 和 SDK。按[英文开发步骤](README.md#development)检查契约、语言、版本、打包与摘要。用合成夹具预览两种语言的正常、空白、失败和拒绝状态。分发前在授权沙箱验证撤权、隐藏、权限变动及回执丢失。
 
 ## 贡献 {#contributing}
 

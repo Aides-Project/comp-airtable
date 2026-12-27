@@ -81,3 +81,25 @@ test('Both languages cover controls, connection help, recovery and no replay',()
   const skill=readFileSync(new URL('../component/skills/inventory/SKILL.md',import.meta.url),'utf8')
   for(const text of ['belowField','Never resubmit','不重发','只读 MCP'])assert.ok(skill.includes(text))
 })
+
+test('Snapshot sizes show localized stock counts and reorder points from the synthetic grid',()=>{
+  assert.equal(widget.size,'medium')
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  assert.equal(sample.rows.length,preview.summary.items.length)
+  for(const [index,row] of sample.rows.entries()){
+    const {title,cells}=preview.summary.items[index]
+    const count=cells.match(/^Available = (\d+)$/m)[1]
+    const minimum=cells.match(/^Minimum = (\d+)$/m)[1]
+    assert.deepEqual(Object.keys(row).sort(),['detail','title','value'])
+    for(const ref of Object.values(row))assert.match(ref,/^@l10n:widget\.snapshot\.sample\.[a-z]+\.(title|value|detail)$/)
+    const key=ref=>ref.slice('@l10n:'.length)
+    assert.equal(en[key(row.title)],title)
+    assert.match(zh[key(row.title)],/\p{Script=Han}/u)
+    for(const locale of [en,zh]){
+      assert.equal(locale[key(row.value)].match(/\d+/)[0],count)
+      assert.equal(locale[key(row.detail)].match(/\d+/)[0],minimum)
+    }
+  }
+})

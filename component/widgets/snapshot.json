@@ -1,5 +1,44 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.snapshot.sample.clips.title",
+          "value": "@l10n:widget.snapshot.sample.clips.value",
+          "detail": "@l10n:widget.snapshot.sample.clips.detail"
+        },
+        {
+          "title": "@l10n:widget.snapshot.sample.labels.title",
+          "value": "@l10n:widget.snapshot.sample.labels.value",
+          "detail": "@l10n:widget.snapshot.sample.labels.detail"
+        },
+        {
+          "title": "@l10n:widget.snapshot.sample.boxes.title",
+          "value": "@l10n:widget.snapshot.sample.boxes.value",
+          "detail": "@l10n:widget.snapshot.sample.boxes.detail"
+        },
+        {
+          "title": "@l10n:widget.snapshot.sample.paper.title",
+          "value": "@l10n:widget.snapshot.sample.paper.value",
+          "detail": "@l10n:widget.snapshot.sample.paper.detail"
+        }
+      ]
+    }
+  },
   "emptyState": "@l10n:empty",
   "errorState": "@l10n:error",
   "title": "@l10n:widget.snapshot.name",
