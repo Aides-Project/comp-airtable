@@ -2,8 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import manifest from '../component/component.json' with {type:'json'}
-import api from '../component/connector/airtable.json' with {type:'json'}
-import mcp from '../component/connector/airtableagent.json' with {type:'json'}
+import api from '../component/connectors/airtable.json' with {type:'json'}
+import mcp from '../component/connectors/airtableagent.json' with {type:'json'}
 import view from '../component/views/grid.json' with {type:'json'}
 import widget from '../component/widgets/snapshot.json' with {type:'json'}
 import en from '../component/locales/en.json' with {type:'json'}
@@ -15,7 +15,7 @@ const controls = flatten(view.layout)
 
 test('Host v1 API and separate MCP only expose scoped operations',()=>{
   assert.equal(manifest.id,'airtable')
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   for(const [connector,id,origin] of [[api,'airtable','https://api.airtable.com'],[mcp,'airtableagent','https://mcp.airtable.com']]){
     assert.deepEqual(connector.connections,[{id,origin}])
     for(const op of connector.operations){

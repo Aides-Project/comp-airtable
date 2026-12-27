@@ -3,7 +3,7 @@
   "id": "airtable",
   "name": "Airtable",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Browse Airtable grid views and review record changes one cell at a time.",
   "license": "MIT",
   "keywords": [
@@ -22,12 +22,12 @@
     {
       "id": "airtable",
       "name": "Airtable records",
-      "entry": "connector/airtable.json"
+      "entry": "connectors/airtable.json"
     },
     {
       "id": "airtableagent",
       "name": "Airtable MCP excerpt",
-      "entry": "connector/airtableagent.json"
+      "entry": "connectors/airtableagent.json"
     }
   ],
   "skills": [

@@ -31,7 +31,7 @@ Online access needs a registered public OAuth client, the signed Aides profile a
 
 ## Requirements
 
-Use Aides 0.8.3 or later with host service v1, ecosystem services v2, temporary Chat summaries and an approved online account with Base access. Interface-only accounts cannot use this grid workflow. The component has no separate fee. [Airtable plans and limits](https://support.airtable.com/articles/6292134965-getting-started-with-airtables-web-api) apply to Web API and MCP. Wait after throttling. A quota may require the next billing period. No offline copy is kept.
+Use Aides 0.8.6 or later with host service v1, ecosystem services v2, temporary Chat summaries and an approved online account with Base access. Interface-only accounts cannot use this grid workflow. The component has no separate fee. [Airtable plans and limits](https://support.airtable.com/articles/6292134965-getting-started-with-airtables-web-api) apply to Web API and MCP. Wait after throttling. A quota may require the next billing period. No offline copy is kept.
 
 A page has up to 12 rows. A preview ending in … is clipped. Open the row to check exact values. An omitted field may be blank or unchecked. It is distinct from an explicit empty value or an inaccessible field. Hidden, formula and unsupported fields are read-only. Filters need simple column names. Use decimal numbers, dates in YYYY-MM-DD, UTC times in YYYY-MM-DDThh:mm:ssZ, true or false for checkboxes, and one existing choice or record ID per line for lists. Cross-table links and out-of-view link changes are blocked. Large rows can exceed the response limit. Select fewer fields.
 

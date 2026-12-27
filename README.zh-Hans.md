@@ -31,7 +31,7 @@
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.3 或更高版本、宿主服务 v1、生态服务 v2、临时对话摘要及可访问所选库的在线账户。仅有界面权限无法使用网格。组件不另收费。Web API 与 MCP 均受 [Airtable 套餐与限额](https://support.airtable.com/articles/6292134965-getting-started-with-airtables-web-api)约束。限流后稍候，配额耗尽时可能需等下一账期。不保留离线副本。
+需要 Aides 0.8.6 或更高版本、宿主服务 v1、生态服务 v2、临时对话摘要及可访问所选库的在线账户。仅有界面权限无法使用网格。组件不另收费。Web API 与 MCP 均受 [Airtable 套餐与限额](https://support.airtable.com/articles/6292134965-getting-started-with-airtables-web-api)约束。限流后稍候，配额耗尽时可能需等下一账期。不保留离线副本。
 
 每页最多十二行。预览末尾的 … 表示已截短，请查看详情。未返回可能表示空白或未勾选，与明确为空及不可见不同。隐藏、公式和不支持的列不可编辑。条件筛选需要简单列名。数值使用十进制，日期使用 YYYY-MM-DD，时间使用 UTC YYYY-MM-DDThh:mm:ssZ，勾选框填写 true 或 false，已有选项或关联 ID 每行一个。禁止修改跨表或视图外关联。行内容过大时请减少字段。
 
